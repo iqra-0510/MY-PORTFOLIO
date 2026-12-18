@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Iqra Zameer | AI & Data Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6fb;--card:#ffffff;--ink:#2b2144;--muted:#6d6385;--pink:#ff6fae;--lav:#8b5cf6;--sky:#38bdf8;--mint:#34d399;--sun:#fbbf24;--line:#f0dcf0;--shadow:0 10px 30px rgba(139,92,246,.15)}
+:root[data-theme="dark"]{--bg:#17102b;--card:#231a40;--ink:#f6efff;--muted:#b7a9d6;--line:#3b2e63;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Nunito",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Fredoka",sans-serif;margin:0;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lav);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+#bar{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,var(--pink),var(--lav),var(--sky));z-index:50}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,111,174,.28),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:0;left:-400px;top:-400px}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;z-index:0;animation:float 14s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:var(--lav);top:-80px;right:-80px}
+.b2{width:300px;height:300px;background:var(--sky);bottom:-90px;left:-70px;animation-delay:-5s}
+@keyframes float{to{transform:translate(40px,60px) scale(1.15)}}
+main,nav,footer{position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.logo{font:700 22px "Fredoka";text-decoration:none}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);white-space:nowrap}
+nav ul a:hover,nav ul a.on{background:var(--lav);color:#fff}
+.round{border:0;background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;box-shadow:var(--shadow)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:70px 0 50px}
+.hi{display:inline-block;background:var(--card);padding:6px 16px;border-radius:999px;font-weight:800;box-shadow:var(--shadow);margin-bottom:18px}
+.hero h1{font-size:clamp(46px,8vw,88px);font-weight:700;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--pink),var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
+.type{font:600 clamp(20px,3vw,28px) "Fredoka";margin:14px 0 22px;min-height:1.4em}
+.type:after{content:"|";margin-left:3px;animation:blink 1s steps(1) infinite;color:var(--pink)}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);max-width:46ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{border:0;cursor:pointer;font:700 16px "Nunito";padding:13px 24px;border-radius:999px;text-decoration:none;display:inline-block;transition:transform .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.p{background:linear-gradient(135deg,var(--pink),var(--lav));color:#fff;box-shadow:0 8px 20px rgba(255,111,174,.4)}
+.btn.s{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.avatar{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto}
+.face{position:absolute;inset:12%;border-radius:38% 62% 55% 45%/45% 40% 60% 55%;background:linear-gradient(135deg,var(--pink),var(--lav) 60%,var(--sky));display:grid;place-items:center;font:700 92px "Fredoka";color:#fff;cursor:pointer;animation:morph 8s ease-in-out infinite;box-shadow:var(--shadow);user-select:none}
+@keyframes morph{50%{border-radius:60% 40% 40% 60%/55% 55% 45% 45%}}
+.face.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.12) rotate(8deg)}}
+.stk{position:absolute;font-size:34px;background:var(--card);border-radius:16px;padding:6px 10px;box-shadow:var(--shadow);animation:bob 4s ease-in-out infinite alternate}
+.stk:nth-of-type(2){top:2%;left:4%}.stk:nth-of-type(3){top:10%;right:0;animation-delay:-1s}.stk:nth-of-type(4){bottom:6%;left:0;animation-delay:-2s}.stk:nth-of-type(5){bottom:0;right:10%;animation-delay:-3s}
+@keyframes bob{to{transform:translateY(-14px) rotate(6deg)}}
+.hint{text-align:center;color:var(--muted);font-size:14px;margin-top:6px}
+section{padding:54px 0}
+.title{font-size:clamp(32px,5vw,48px);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 28px}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);cursor:default;transition:transform .2s}
+.fact:hover{transform:translateY(-5px) rotate(-2deg)}
+.fact span{display:block;color:var(--muted);font-size:14px}
+.fact b{font:600 20px "Fredoka"}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:7px 16px;border-radius:999px;font:700 15px "Nunito";cursor:pointer}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;perspective:900px}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--shadow);text-align:left;border:2px solid transparent;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .2s}
+.card:hover{border-color:var(--pink)}
+.card .em{font-size:40px}
+.card h3{font-size:23px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.tag.hit{background:var(--sun);color:#2b2144;border-color:var(--sun)}
+.empty{color:var(--muted);padding:20px 0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.sk{background:var(--card);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+.sk h3{font-size:20px;margin-bottom:12px}
+.chip{border:0;font:700 14px "Nunito";padding:6px 12px;border-radius:999px;cursor:pointer;color:#2b2144;margin:0 6px 8px 0;transition:transform .15s}
+.chip:hover{transform:scale(1.15) rotate(-3deg)}
+.c0{background:#ffd1e6}.c1{background:#dccbff}.c2{background:#c4ecff}.c3{background:#c9f5df}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tl{background:var(--card);border-left:6px solid var(--pink);border-radius:16px;padding:14px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.tl:nth-child(even){border-color:var(--sky)}
+.tl b{font:600 18px "Fredoka"}
+.tl div{color:var(--muted);font-size:15px}
+.tl .pts{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+.tl .pts li{margin-bottom:6px}
+form{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow);display:grid;gap:14px}
+label{font-weight:800;font-size:15px;display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus,textarea:focus{border-color:var(--lav);outline:0}
+.status{min-height:24px;font-weight:700}
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+.links{display:grid;gap:12px}
+.links a{background:var(--card);padding:14px 18px;border-radius:18px;text-decoration:none;font-weight:800;box-shadow:var(--shadow);transition:transform .2s}
+.links a:hover{transform:translateX(8px)}
+footer{text-align:center;color:var(--muted);padding:30px 0 100px;font-size:14px}
+dialog{border:0;border-radius:28px;padding:28px;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(43,33,68,.55);backdrop-filter:blur(4px)}
+dialog h3{font-size:28px;margin:6px 0 10px}
+.x{float:right}
+#fab{position:fixed;right:20px;bottom:20px;z-index:40;width:62px;height:62px;border-radius:50%;border:0;font-size:28px;cursor:pointer;background:linear-gradient(135deg,var(--pink),var(--lav));color:#fff;box-shadow:0 10px 26px rgba(139,92,246,.5);animation:bob 2.5s ease-in-out infinite alternate}
+#chat{position:fixed;right:20px;bottom:94px;z-index:40;width:min(360px,calc(100% - 40px));background:var(--card);border-radius:24px;box-shadow:0 20px 60px rgba(43,33,68,.3);display:none;flex-direction:column;overflow:hidden}
+#chat.open{display:flex;animation:pop .35s}
+#chat header{background:linear-gradient(135deg,var(--pink),var(--lav));color:#fff;padding:14px 18px;font:600 18px "Fredoka"}
+#log{height:240px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.m{padding:9px 13px;border-radius:16px;max-width:88%}
+.m.q{align-self:flex-end;background:var(--lav);color:#fff}
+.m.a{align-self:flex-start;background:var(--bg)}
+#chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+#chips .pill{font-size:13px;padding:4px 10px}
+#cf{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}
+#cf input{padding:9px 12px}
+#cf button{padding:0 16px}
+.rev{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.rev.in{opacity:1;transform:none}
+@media (max-width:780px){.hero,.about,.two,.contact{grid-template-columns:1fr}.hero{padding-top:36px}#glow{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="glow"></div><div class="blob b1"></div><div class="blob b2"></div>
+<nav><div class="wrap">
+<a class="logo" href="#top">Iqra 💜</a>
+<ul id="menu"><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#learning">Learning</a></li><li><a href="#contact">Contact</a></li></ul>
+<button class="round" id="theme" aria-label="Switch light or dark theme">🌙</button>
+</div></nav>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<span class="hi">👋 Hi, I’m</span>
+<h1><span>Iqra</span> Zameer</h1>
+<div class="type" id="type" aria-live="off"></div>
+<p class="lead">BS Computer Science student in Karachi. I build AI agents, RAG chatbots and data projects.</p>
+<div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn s" href="#contact">Say hello</a></div>
+</div>
+<div>
+<div class="avatar">
+<div class="face" id="face" role="button" tabindex="0" aria-label="Click for a surprise">IZ</div>
+<div class="stk">🤖</div><div class="stk">📊</div><div class="stk">🐍</div><div class="stk">✨</div>
+</div>
+<div class="hint">Psst, click the blob!</div>
+</div>
+</div>
+
+<section id="about"><div class="wrap">
+<h2 class="title rev">About me</h2>
+<div class="about rev"><div id="aboutText"></div><div class="facts" id="facts"></div></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2 class="title rev">Projects</h2>
+<p class="sub rev">Tilt the cards, click one to open it. Click any skill below to find projects that use it.</p>
+<div class="pills" id="filters"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2 class="title rev">Skills</h2>
+<p class="sub rev">Tap a skill and I’ll show you where I used it.</p>
+<div class="skills" id="skillGrid"></div>
+</div></section>
+
+<section id="learning"><div class="wrap two">
+<div class="rev"><h2 class="title" style="font-size:32px">Training</h2><div id="training"></div></div>
+<div class="rev"><h2 class="title" style="font-size:32px">Certifications</h2><div id="certs"></div></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2 class="title rev">Let’s talk</h2>
+<p class="sub rev">Open to internships, projects and collaboration in AI and data.</p>
+<div class="contact rev">
+<div class="links" id="links"></div>
+<form id="form">
+<label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>Your email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+<label>Message<textarea name="message" rows="4" required minlength="3" maxlength="1500"></textarea></label>
+<button class="btn p" type="submit">Send message 💌</button>
+<div class="status" id="status" role="status"></div>
+</form>
+</div>
+</div></section>
+</main>
+<footer>Made with 💜 by Iqra Zameer · Karachi, Pakistan</footer>
+
+<dialog id="dlg"></dialog>
+<button id="fab" aria-label="Open chat">💬</button>
+<div id="chat" role="dialog" aria-label="Ask about Iqra">
+<header>Ask about Iqra 🤖</header>
+<div id="log" aria-live="polite"><div class="m a">Hi! Ask me anything about Iqra’s work.</div></div>
+<div id="chips"></div>
+<form id="cf"><input id="ci" placeholder="Type a question..." maxlength="300" aria-label="Your question"><button class="btn p" type="submit">Send</button></form>
+</div>
+
+<script>
+const PROFILE_DATA = {"name": "Iqra Zameer", "roles": ["AI Agent Builder", "Data Analytics Student", "RAG Chatbot Maker", "Python Lover"], "about": ["I’m a BS Computer Science student at Mohammad Ali Jinnah University (MAJU), Karachi. My projects cover data analysis, machine learning, generative AI and AI-agent applications.", "I have built exploratory data analysis and prediction models, RAG-based chatbots, and agent workflows using LangChain, LangGraph, CrewAI and MCP. I also completed the Python for AI programme at Ashreitech Academy, NASTP."], "facts": [["University", "MAJU, Karachi"], ["CGPA", "3.61"], ["Focus", "AI & Data Analytics"], ["Languages", "English, Urdu, Sindhi"]], "links": {"github": "https://github.com/iqra-0510", "linkedin": "https://www.linkedin.com/in/iqra-zameer-218442423", "email": "iqrazamir0510@gmail.com", "phone": "+92 323 9501686"}, "projects": [{"id": "helpnest", "emoji": "🏠", "cat": "ai", "title": "HelpNest", "short": "Home services discovery and online booking, with an AI agent.", "long": "A platform for discovering and booking home services. It has an AI-assisted agent workflow, conversational support, service tools and voice features.", "tech": ["Python", "LangGraph", "LangChain", "Groq", "FastAPI", "Streamlit", "SQLite", "RAG", "MCP", "Docker", "Railway"]}, {"id": "studybuddy", "emoji": "📚", "cat": "ai", "title": "Study Buddy", "short": "A chatbot that answers from your own study material.", "long": "Answers questions from supplied learning materials using a retrieval-augmented workflow, so replies stay grounded in what you uploaded.", "tech": ["Python", "LangChain", "RAG", "Groq", "LLMs"]}, {"id": "namaz", "emoji": "🕌", "cat": "ai", "title": "Namaz Planner", "short": "An AI agent for prayer-related planning.", "long": "An AI-agent assistant that helps organise prayer-related planning tasks.", "tech": ["Python", "CrewAI"]}, {"id": "tripgenie", "emoji": "🧳", "cat": "ai", "title": "TripGenie", "short": "A smart travel planner agent.", "long": "An AI-powered agent that organises trip plans and travel-related information in one place.", "tech": ["Python", "AI Agents"]}, {"id": "sales", "emoji": "🍔", "cat": "data", "title": "Fast Food Sales Analysis & ML", "short": "EDA plus sales prediction models.", "long": "Explored sales data and built prediction models using linear regression, decision tree, random forest and a neural-network approach.", "tech": ["Python", "Pandas", "EDA", "Scikit-learn", "TensorFlow/Keras"]}], "skills": [{"group": "Programming & Data", "items": ["Python", "C++", "SQL", "NumPy", "Pandas", "EDA", "Matplotlib", "Seaborn"]}, {"group": "ML & AI", "items": ["Machine Learning", "Deep Learning", "Neural Networks", "CNN", "NLP", "LLMs", "Prompting"]}, {"group": "GenAI & Agents", "items": ["RAG", "Embeddings", "Vector Databases", "Chatbots", "LangChain", "LangGraph", "CrewAI", "MCP", "Tool Calling"]}, {"group": "Development & Tools", "items": ["FastAPI", "Streamlit", "Groq", "SQLite", "Docker", "Git", "Railway", "Voice Integration"]}], "training": [{"title": "Python for AI", "where": "Ashreitech Academy, NASTP", "note": "3-month programme covering Python, data analysis, machine learning, deep learning, LLM applications, RAG, agents, APIs and deployment.", "points": ["Selected among the top-performing candidates, with 450 candidates selected in Karachi from over 9,176 applicants across Sindh, achieving a score of 95%+ through competitive technical assessments and interview.", "Python programming, exception handling, and data analysis using NumPy and Pandas.", "Data cleaning and Exploratory Data Analysis (EDA).", "Machine Learning, model evaluation, and neural networks.", "Deep Learning, Natural Language Processing (NLP), and Large Language Models (LLMs).", "AI agents, Retrieval-Augmented Generation (RAG), and Model Context Protocol (MCP).", "FastAPI, API integration, Git, and cloud deployment.", "Hands-on AI projects, GitHub portfolio development, and technical interview preparation."]}], "certs": [{"title": "CS403: Introduction to Modern Database Systems", "where": "Saylor Academy"}, {"title": "Industrial Networking Essentials", "where": "Cisco Networking Academy"}, {"title": "Microsoft Learn badges", "where": "Discover Data Analysis; Get Started Building with Power BI"}]};
+const FAQ_DATA = [[["study", "university", "maju", "degree", "cgpa", "education", "student"], "Iqra is a BS Computer Science student at MAJU, Karachi, with a CGPA of 3.61, focused on AI and data analytics."], [["project", "built", "build", "made", "work"], "She built HelpNest (home services booking with an AI agent), Study Buddy (RAG chatbot), Namaz Planner, TripGenie, and a Fast Food Sales Analysis with ML models."], [["helpnest", "booking", "home service"], "HelpNest is a platform for discovering and booking home services, with an AI agent workflow, conversational support, service tools and voice features. Stack: LangGraph, LangChain, Groq, FastAPI, Streamlit, SQLite, RAG, MCP, Docker, Railway."], [["study buddy", "rag", "chatbot"], "Study Buddy is a chatbot that answers questions from supplied learning materials using a retrieval-augmented (RAG) workflow with LangChain and Groq."], [["skill", "tool", "tech", "stack", "language", "python", "langchain", "langgraph", "crewai"], "Python, C++, SQL, Pandas, NumPy, Scikit-learn, TensorFlow/Keras, LangChain, LangGraph, CrewAI, MCP, RAG, FastAPI, Streamlit, Docker and Git/GitHub."], [["train", "course", "ashreitech", "nastp", "certif", "badge"], "She completed the 3-month Python for AI programme at Ashreitech Academy, NASTP. She was one of 450 candidates selected in Karachi from over 9,176 applicants across Sindh, scoring 95%+. She also has Saylor CS403, Cisco Industrial Networking Essentials and Microsoft Learn Power BI badges."], [["contact", "email", "mail", "phone", "hire", "reach", "linkedin", "github"], "Email: iqrazamir0510@gmail.com. LinkedIn: www.linkedin.com/in/iqra-zameer-218442423. GitHub: github.com/iqra-0510. You can also use the contact form on this page."], [["hello", "hi", "hey", "salam", "assalam"], "Hi! Ask me about Iqra’s projects, skills, training or how to contact her."], [["where", "location", "city", "karachi"], "Iqra is based in Karachi, Pakistan."], [["speak", "english", "urdu", "sindhi"], "Iqra speaks English, Urdu and Sindhi."]];
+const FALLBACK_MSG = "I’m not sure about that one. Try asking about projects, skills, training or contact details.";
+function localAnswer(q){q=q.toLowerCase();let best=null,bs=0;for(const [keys,rep] of FAQ_DATA){let s=0;for(const k of keys){if(new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(q))s++}if(s>bs){best=rep;bs=s}}return best||FALLBACK_MSG}
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let D=null,filterCat="all",filterTech=null;
+
+/* theme */
+const root=document.documentElement;
+$("#theme").onclick=()=>{const d=root.dataset.theme==="dark";root.dataset.theme=d?"light":"dark";$("#theme").textContent=d?"🌙":"☀️"};
+
+/* scroll bar, cursor glow, active nav */
+addEventListener("scroll",()=>{const h=document.documentElement;$("#bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"});
+addEventListener("pointermove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section").forEach(s=>navIO.observe(s));
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revIO.unobserve(e.target)}}),{threshold:.12});
+const watchRev=()=>document.querySelectorAll(".rev:not(.in)").forEach(r=>revIO.observe(r));
+
+/* typing roles */
+function typer(words){const t=$("#type");let w=0,i=0,del=false;
+if(reduce){t.textContent=words[0];return}
+(function tick(){const full=words[w];i+=del?-1:1;t.textContent=full.slice(0,i);let d=del?40:85;
+if(!del&&i===full.length){del=true;d=1400}else if(del&&i===0){del=false;w=(w+1)%words.length;d=300}setTimeout(tick,d)})()}
+
+/* confetti */
+function confetti(x,y){if(reduce)return;const em=["💜","✨","🌸","⭐","🎀"];
+for(let i=0;i<26;i++){const s=el("span",null,em[i%em.length]);Object.assign(s.style,{position:"fixed",left:x+"px",top:y+"px",fontSize:"22px",zIndex:99,pointerEvents:"none"});document.body.appendChild(s);
+const a=Math.random()*Math.PI*2,r=80+Math.random()*180;
+s.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+120}px) rotate(${Math.random()*540}deg) scale(.4)`,opacity:0}],{duration:1100+Math.random()*600,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>s.remove()}}
+
+/* avatar */
+const face=$("#face"),msgs=["Hehe! 🌸","Hire me? 😉","Keep clicking!","I love Python 🐍","Built with ♥"];let fc=0;
+function poke(e){face.classList.remove("pop");void face.offsetWidth;face.classList.add("pop");const r=face.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2);face.textContent=msgs[fc++%msgs.length];face.style.fontSize="28px";setTimeout(()=>{face.textContent="IZ";face.style.fontSize=""},1400)}
+face.onclick=poke;face.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();poke()}};
+
+/* render */
+function render(){
+$("#aboutText").replaceChildren(...D.about.map(t=>el("p",null,t)));
+$("#facts").replaceChildren(...D.facts.map(f=>{const d=el("div","fact");d.append(el("span",null,f[0]),el("b",null,f[1]));return d}));
+const cats=[["all","All 🌈"],["ai","GenAI & agents 🤖"],["data","Data & ML 📊"]];
+$("#filters").replaceChildren(...cats.map(c=>{const b=el("button","pill"+(c[0]==="all"?" on":""),c[1]);b.dataset.c=c[0];b.onclick=()=>{filterCat=c[0];filterTech=null;projects()};return b}));
+projects();
+$("#skillGrid").replaceChildren(...D.skills.map((g,i)=>{const d=el("div","sk");d.append(el("h3",null,g.group));g.items.forEach(s=>{const b=el("button","chip c"+i,s);b.onclick=()=>{filterCat="all";filterTech=s;projects();$("#projects").scrollIntoView()};d.append(b)});return d}));
+$("#training").replaceChildren(...D.training.map(t=>{const d=el("div","tl");d.append(el("b",null,t.title),el("div",null,t.where),el("div",null,t.note));if(t.points){const u=el("ul","pts");t.points.forEach(x=>u.append(el("li",null,x)));d.append(u)}return d}));
+$("#certs").replaceChildren(...D.certs.map(t=>{const d=el("div","tl");d.append(el("b",null,t.title),el("div",null,t.where));return d}));
+const L=D.links;
+$("#links").replaceChildren(...[["📧 "+L.email,"mailto:"+L.email],["📞 "+L.phone,"tel:"+L.phone.replace(/\s/g,"")],["💻 "+L.github.replace(/^https?:\/\//,""),L.github],["🔗 "+L.linkedin.replace(/^https?:\/\//,""),L.linkedin]].map(x=>{const a=el("a",null,x[0]);a.href=x[1];if(x[1].startsWith("http")){a.target="_blank";a.rel="noopener"}return a}));
+$("#chips").replaceChildren(...["What have you built?","Which skills?","How to contact?"].map(q=>{const b=el("button","pill",q);b.onclick=()=>ask(q);return b}));
+typer(D.roles);watchRev()}
+
+function projects(){
+document.querySelectorAll("#filters .pill").forEach(b=>b.classList.toggle("on",!filterTech&&b.dataset.c===filterCat));
+const list=D.projects.filter(p=>(filterCat==="all"||p.cat===filterCat)&&(!filterTech||p.tech.some(t=>t.toLowerCase()===filterTech.toLowerCase()||t.toLowerCase().includes(filterTech.toLowerCase()))));
+const g=$("#grid");g.replaceChildren();
+if(filterTech){const n=el("div","empty","Showing projects that use "+filterTech+" ");const c=el("button","pill","Clear ✕");c.onclick=()=>{filterTech=null;projects()};n.append(c);g.append(n);n.style.gridColumn="1/-1"}
+if(!list.length){g.append(el("div","empty","No project uses that yet, but I’m learning fast! 🌱"));return}
+list.forEach(p=>{const c=el("button","card");c.append(el("div","em",p.emoji),el("h3",null,p.title),el("p",null,p.short));
+const tg=el("div","tags");p.tech.slice(0,5).forEach(t=>tg.append(el("span","tag"+(filterTech&&t.toLowerCase().includes(filterTech.toLowerCase())?" hit":""),t)));if(p.tech.length>5)tg.append(el("span","tag","+"+(p.tech.length-5)));c.append(tg);
+c.onclick=()=>open(p);
+if(!reduce){c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`};c.onpointerleave=()=>c.style.transform=""}
+g.append(c)})}
+
+function open(p){const d=$("#dlg");d.replaceChildren();const x=el("button","round x","✕");x.setAttribute("aria-label","Close");x.onclick=()=>d.close();
+const tg=el("div","tags");p.tech.forEach(t=>tg.append(el("span","tag",t)));
+d.append(x,el("div","em",p.emoji),el("h3",null,p.title),el("p",null,p.long),tg);d.firstChild.nextSibling.style.fontSize="48px";d.showModal()}
+$("#dlg").onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
+
+/* chat */
+$("#fab").onclick=()=>{const c=$("#chat");c.classList.toggle("open");$("#fab").textContent=c.classList.contains("open")?"✕":"💬";if(c.classList.contains("open"))$("#ci").focus()};
+const log=$("#log");
+function bub(c,t){const m=el("div","m "+c,t);log.append(m);log.scrollTop=log.scrollHeight;return m}
+async function ask(q){bub("q",q);const m=bub("a","...");setTimeout(()=>{m.textContent=localAnswer(q);log.scrollTop=log.scrollHeight},350)}
+$("#cf").onsubmit=e=>{e.preventDefault();const v=$("#ci").value.trim();if(!v)return;$("#ci").value="";ask(v)};
+
+/* contact */
+$("#form").onsubmit=e=>{e.preventDefault();const f=e.target,s=$("#status"),d=Object.fromEntries(new FormData(f));
+const body=encodeURIComponent("Name: "+d.name+"\nEmail: "+d.email+"\n\n"+d.message);
+s.textContent="Thank you! Opening your email app 💜";const b=f.querySelector("button").getBoundingClientRect();confetti(b.left+b.width/2,b.top);
+window.location.href="mailto:"+PROFILE_DATA.links.email+"?subject="+encodeURIComponent("Portfolio message from "+d.name)+"&body="+body;f.reset()};
+
+/* start */
+D=PROFILE_DATA;render();
+watchRev();
+</script>
+</body>
+</html>
